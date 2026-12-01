@@ -1,0 +1,41 @@
+{
+  "run_id": "run053",
+  "note": "RUN048 の手がかりの行に、根拠の文がある資料の chunk_id を書く（READ_EVIDENCE_CHUNK だけ）。設定は RUN052 と同じで、上から 1 回で動かす（RUN052 は RUN049 のランタイムで動き、回答生成モデルが sft13_twice のままだった）。カード: prompts/2026-11-27_RUN053.md",
+  "set": {
+    "step1.1 config": {
+      "RETRIEVERS": [
+        "bm25",
+        "ruri"
+      ],
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles_hop",
+      "RESERVED_SLOTS": 2,
+      "HOP_TITLES": 5,
+      "UNION_BM25_TOP_K": 0,
+      "ARTICLE_EXPAND_TOP": 10,
+      "RESERVED_FIRST": true,
+      "RESERVED_WRITTEN_ONLY": true,
+      "LLM_SPEC.model": "tkatsuma/llm2026-final-sft-hop",
+      "LLM_SPEC.revision": "0bef800da4ff8187a3cdb59f1641b0f96f049a8f",
+      "EVIDENCE_SENTENCE": true,
+      "EVIDENCE_SCOPE": "passed"
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.model": "tkatsuma/llm2026-final-sft11-more",
+      "GENERATOR.revision": "02280c89ea3d20daa0e875fbd7458fed5ea1c1f1",
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0,
+      "HOP_HINT": "none",
+      "READ_EVIDENCE": true,
+      "READ_EVIDENCE_CHUNK": true
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py",
+    "step7.1 generation-config": "src/cells/step7_1_prompt_hop_hint.py"
+  }
+}

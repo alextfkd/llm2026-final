@@ -1,0 +1,80 @@
+{
+ "name": "sft04seq",
+ "number": 196,
+ "title": "SFT04（168〜172）を 1 つのランタイムで順に動かす",
+ "pips": [
+  "vllm @ https://github.com/vllm-project/vllm/releases/download/v0.26.0/vllm-0.26.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "pyahocorasick>=2",
+  "sudachipy==0.6.11",
+  "sudachidict-core==20260428",
+  "transformers>=5.5.3,<6"
+ ],
+ "pip_constraints": [
+  "torch==2.11.0",
+  "torchvision==0.26.0"
+ ],
+ "pip_uninstall": [
+  "torchcodec"
+ ],
+ "secrets": [
+  "HF_READ_TOKEN"
+ ],
+ "clean_after_step": [
+  "cv21sft_*",
+  "sft01_*"
+ ],
+ "keep_after_step": [
+  "sft01_base"
+ ],
+ "steps": [
+  {
+   "id": "168",
+   "bundle": "sft04data",
+   "entry": "python scripts/sft04_data.py --out {OUT}",
+   "preflight": "python scripts/sft04_data.py --smoke --out {OUT}/smoke",
+   "after": []
+  },
+  {
+   "id": "169",
+   "bundle": "sft04train",
+   "entry": "python scripts/sft04_train.py --arm sft4_1k5 --out {OUT}",
+   "preflight": "python scripts/sft04_train.py --arm sft4_1k5 --smoke --out {OUT}/smoke",
+   "after": [
+    "168"
+   ]
+  },
+  {
+   "id": "170",
+   "bundle": "sft04train",
+   "entry": "python scripts/sft04_train.py --arm sft4_3k --out {OUT}",
+   "preflight": "python scripts/sft04_train.py --arm sft4_3k --smoke --out {OUT}/smoke",
+   "after": [
+    "168"
+   ]
+  },
+  {
+   "id": "171",
+   "bundle": "sft04cv21",
+   "entry": "python scripts/cv21sft_job.py --trained sft_jem,sft4_1k5,sft4_3k --out {OUT}",
+   "preflight": "python scripts/cv21sft_job.py --smoke --out {OUT}/smoke",
+   "after": [
+    "169",
+    "170"
+   ]
+  },
+  {
+   "id": "172",
+   "bundle": "sft04hop5",
+   "entry": "python scripts/sft01_eval.py --trained sft_jem,sft4_1k5,sft4_3k --out {OUT}",
+   "preflight": "python scripts/sft01_eval.py --smoke --out {OUT}/smoke",
+   "after": [
+    "169"
+   ]
+  }
+ ],
+ "notes": [
+  "T4 で順に動かすと、約 22 時間の見込みです（未計測。学習が 8 時間と 12 時間、評価が 1 時間ずつ）。168 は終わっているので飛ばします。1 回のランタイムで終わらなければ、切れたあと実行し直します。",
+  "172 は 169 だけを待ちます。170 が終わっていなければ `sft4_3k` を飛ばして評価し、complete にならないので、170 が終わってから実行し直すと残りを評価します。171 は 169 と 170 の両方を待ちます。170 を学習できないときは、RUNBOOK 2.46 のとおり `--trained sft_jem,sft4_1k5` の 171 を作り直して、単独の notebook で動かします。",
+  "SFT05 の notebook（197）とは bundle も書き込む先も違うので、別のランタイムで同時に動かせます。"
+ ]
+}

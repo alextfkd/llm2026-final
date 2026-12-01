@@ -1,0 +1,61 @@
+{
+ "name": "sft08seq",
+ "number": 243,
+ "title": "SFT08（239〜241）を 1 つのランタイムで順に動かす",
+ "pips": [
+  "vllm @ https://github.com/vllm-project/vllm/releases/download/v0.26.0/vllm-0.26.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "pyahocorasick>=2",
+  "sudachipy==0.6.11",
+  "sudachidict-core==20260428",
+  "transformers>=5.5.3,<6"
+ ],
+ "pip_constraints": [
+  "torch==2.11.0",
+  "torchvision==0.26.0"
+ ],
+ "pip_uninstall": [
+  "torchcodec"
+ ],
+ "secrets": [
+  "HF_READ_TOKEN"
+ ],
+ "clean_after_step": [
+  "sft08_*",
+  "sft01_*"
+ ],
+ "keep_after_step": [
+  "sft01_base"
+ ],
+ "steps": [
+  {
+   "id": "239",
+   "bundle": "sft08data",
+   "entry": "python scripts/sft08_data.py --out {OUT}",
+   "preflight": "python scripts/sft08_data.py --smoke --out {OUT}/smoke",
+   "after": []
+  },
+  {
+   "id": "240",
+   "bundle": "sft08train",
+   "entry": "python scripts/sft08_train.py --out {OUT}",
+   "preflight": "python scripts/sft08_train.py --smoke --out {OUT}/smoke",
+   "after": [
+    "239"
+   ]
+  },
+  {
+   "id": "241",
+   "bundle": "sft08eval",
+   "entry": "python scripts/sft08_eval.py --out {OUT}",
+   "preflight": "python scripts/sft08_eval.py --smoke --out {OUT}/smoke",
+   "after": [
+    "240"
+   ]
+  }
+ ],
+ "notes": [
+  "T4 で順に動かすと、約 9.5 時間の見込みです（未計測。データが 10 分、学習が 8〜9 時間、評価が 1 時間）。1 回のランタイムで終わらなければ、切れたあと実行し直します。終わった段は飛ばし、学習は保存した checkpoint から続きます。",
+  "239 のデータは GPU を使いませんが、T4 のランタイムでそのまま動きます。",
+  "単独の notebook 239〜241 と同時には動かしません（同じ checkpoint と同じ書き込む先を使います）。"
+ ]
+}

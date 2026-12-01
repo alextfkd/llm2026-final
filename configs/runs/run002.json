@@ -1,0 +1,11 @@
+{
+  "run_id": "run002",
+  "note": "生成を決定的にする: temperature 0.0、presence_penalty 0.0。検索とプロンプトは run001 のまま。カード: prompts/2026-11-02_RUN002.md",
+  "set": {
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {}
+}

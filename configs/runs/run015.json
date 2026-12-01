@@ -1,0 +1,25 @@
+{
+  "run_id": "run015",
+  "note": "RUN010 に、並べ替えの上位 10 記事のチャンクを候補に足す記事内の再検索を足す（CV09 の expand10）。カード: prompts/2026-11-06_RUN015.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles",
+      "RESERVED_SLOTS": 0,
+      "HOP_TITLES": 5,
+      "UNION_BM25_TOP_K": 0,
+      "ARTICLE_EXPAND_TOP": 10
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py"
+  }
+}

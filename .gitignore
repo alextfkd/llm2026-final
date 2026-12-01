@@ -1,0 +1,52 @@
+# Data and generated artifacts never enter git (they live on Drive or in ~/.cache).
+data/
+packs/
+runs/
+!configs/runs/
+weights/
+predictions/
+results/
+audits/
+dist/
+input/
+*.zip
+*.tar
+*.tar.gz
+*.pth
+*.pt
+*.ckpt
+*.npz
+*.npy
+*.dcm
+*.nii
+*.nii.gz
+*.parquet
+submission*.csv
+
+# Question-derived material never enters git (rules 6.2, 6.6)
+questions*.json
+submission*.json
+generation_inputs*
+# Generated from baseline + configs/runs + a commit
+notebooks/*.ipynb
+
+# Python / notebooks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv*/
+venv/
+*.egg-info/
+build/
+
+# Editors / OS / secrets
+.DS_Store
+.vscode/
+.idea/
+.env
+kaggle.json
+
+# Drive conflict copies must never be committed
+* 2.*
+* (1).*

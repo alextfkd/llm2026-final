@@ -1,0 +1,43 @@
+{
+  "run_id": "run065",
+  "note": "本人の notebook（newest.ipynb、2026-11-29）の形に、回答生成モデルを SFT23 の sft23_mix にして載せる（検索は RUN062 の設定に BGE のリランカーの融合と HOP_TITLE_CHUNKS = 3。[step7.1] は src/cells/step7_1_prompt_soft.py。[step8.1] は配布のまま）。カード: prompts/2026-11-30_RUN065.md",
+  "set": {
+    "step1.1 config": {
+      "RETRIEVERS": [
+        "bm25",
+        "ruri"
+      ],
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles_hop",
+      "RESERVED_SLOTS": 2,
+      "HOP_TITLES": 5,
+      "UNION_BM25_TOP_K": 0,
+      "ARTICLE_EXPAND_TOP": 10,
+      "RESERVED_FIRST": true,
+      "RESERVED_WRITTEN_ONLY": true,
+      "LLM_SPEC.model": "tkatsuma/llm2026-final-sft-hop",
+      "LLM_SPEC.revision": "0bef800da4ff8187a3cdb59f1641b0f96f049a8f",
+      "EVIDENCE_SENTENCE": true,
+      "EVIDENCE_SCOPE": "passed",
+      "FUSE_RERANKER": "bge",
+      "FUSE_TOP": 30,
+      "FUSE_MODE": "rrf",
+      "FUSE_RRF_K": 60,
+      "HOP_TITLE_CHUNKS": 3,
+      "HOP_SAMPLES": 1,
+      "HOP_SELECT": "first"
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.model": "tkatsuma/llm2026-final-sft23-mix",
+      "GENERATOR.revision": "b251a767a9eaae690f1deac3e1455978f654273e"
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py",
+    "step7.1 generation-config": "src/cells/step7_1_prompt_soft.py"
+  }
+}

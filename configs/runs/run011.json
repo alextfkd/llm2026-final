@@ -1,0 +1,23 @@
+{
+  "run_id": "run011",
+  "note": "RUN010 の 2 段目の結果に 3 枠を予約する。カード: prompts/2026-11-05_RUN011.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles",
+      "RESERVED_SLOTS": 3,
+      "HOP_TITLES": 5
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py"
+  }
+}

@@ -1,0 +1,80 @@
+{
+ "name": "sft05seq",
+ "number": 197,
+ "title": "SFT05（190〜194）を 1 つのランタイムで順に動かす",
+ "pips": [
+  "vllm @ https://github.com/vllm-project/vllm/releases/download/v0.26.0/vllm-0.26.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "pyahocorasick>=2",
+  "sudachipy==0.6.11",
+  "sudachidict-core==20260428",
+  "transformers>=5.5.3,<6"
+ ],
+ "pip_constraints": [
+  "torch==2.11.0",
+  "torchvision==0.26.0"
+ ],
+ "pip_uninstall": [
+  "torchcodec"
+ ],
+ "secrets": [
+  "HF_READ_TOKEN"
+ ],
+ "clean_after_step": [
+  "cv21sft_*",
+  "sft01_*"
+ ],
+ "keep_after_step": [
+  "sft01_base"
+ ],
+ "steps": [
+  {
+   "id": "190",
+   "bundle": "sft05data",
+   "entry": "python scripts/sft05_data.py --out {OUT}",
+   "preflight": "python scripts/sft05_data.py --smoke --out {OUT}/smoke",
+   "after": []
+  },
+  {
+   "id": "191",
+   "bundle": "sft05train",
+   "entry": "python scripts/sft05_train.py --arm sft5_mx --out {OUT}",
+   "preflight": "python scripts/sft05_train.py --arm sft5_mx --smoke --out {OUT}/smoke",
+   "after": [
+    "190"
+   ]
+  },
+  {
+   "id": "192",
+   "bundle": "sft05train",
+   "entry": "python scripts/sft05_train.py --arm sft5_nemo --out {OUT}",
+   "preflight": "python scripts/sft05_train.py --arm sft5_nemo --smoke --out {OUT}/smoke",
+   "after": [
+    "190"
+   ]
+  },
+  {
+   "id": "193",
+   "bundle": "sft05cv21",
+   "entry": "python scripts/cv21sft_job.py --trained sft_jem,sft5_mx,sft5_nemo --out {OUT}",
+   "preflight": "python scripts/cv21sft_job.py --smoke --out {OUT}/smoke",
+   "after": [
+    "191",
+    "192"
+   ]
+  },
+  {
+   "id": "194",
+   "bundle": "sft05hop5",
+   "entry": "python scripts/sft01_eval.py --trained sft_jem,sft5_mx,sft5_nemo --out {OUT}",
+   "preflight": "python scripts/sft01_eval.py --smoke --out {OUT}/smoke",
+   "after": [
+    "191"
+   ]
+  }
+ ],
+ "notes": [
+  "T4 で順に動かすと、約 22 時間の見込みです（未計測。データが 3.5 時間、学習が 8 時間ずつ、評価が 1 時間ずつ）。1 回のランタイムで終わらなければ、切れたあと実行し直します。",
+  "194 は 191 だけを待ちます。192 が終わっていなければ `sft5_nemo` を飛ばして評価し、complete にならないので、192 が終わってから実行し直すと残りを評価します。193 は 191 と 192 の両方を待ちます。",
+  "SFT04 の notebook（196）とは bundle も書き込む先も違うので、別のランタイムで同時に動かせます。"
+ ]
+}

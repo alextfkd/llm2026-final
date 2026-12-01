@@ -1,0 +1,71 @@
+{
+ "name": "sft07seq",
+ "number": 226,
+ "title": "SFT07（222〜225）を 1 つのランタイムで順に動かす",
+ "pips": [
+  "vllm @ https://github.com/vllm-project/vllm/releases/download/v0.26.0/vllm-0.26.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "pyahocorasick>=2",
+  "sudachipy==0.6.11",
+  "sudachidict-core==20260428",
+  "transformers>=5.5.3,<6"
+ ],
+ "pip_constraints": [
+  "torch==2.11.0",
+  "torchvision==0.26.0"
+ ],
+ "pip_uninstall": [
+  "torchcodec"
+ ],
+ "secrets": [
+  "HF_READ_TOKEN"
+ ],
+ "clean_after_step": [
+  "sft07_*",
+  "sft01_*"
+ ],
+ "keep_after_step": [
+  "sft01_base"
+ ],
+ "steps": [
+  {
+   "id": "222",
+   "bundle": "sft07data",
+   "entry": "python scripts/sft07_data.py --out {OUT}",
+   "preflight": "python scripts/sft07_data.py --smoke --out {OUT}/smoke",
+   "after": []
+  },
+  {
+   "id": "223",
+   "bundle": "sft07train",
+   "entry": "python scripts/sft07_train.py --arm sft7_plain --out {OUT}",
+   "preflight": "python scripts/sft07_train.py --arm sft7_plain --smoke --out {OUT}/smoke",
+   "after": [
+    "222"
+   ]
+  },
+  {
+   "id": "224",
+   "bundle": "sft07train",
+   "entry": "python scripts/sft07_train.py --arm sft7_hint --out {OUT}",
+   "preflight": "python scripts/sft07_train.py --arm sft7_hint --smoke --out {OUT}/smoke",
+   "after": [
+    "222"
+   ]
+  },
+  {
+   "id": "225",
+   "bundle": "sft07eval",
+   "entry": "python scripts/sft07_eval.py --out {OUT}",
+   "preflight": "python scripts/sft07_eval.py --smoke --out {OUT}/smoke",
+   "after": [
+    "223",
+    "224"
+   ]
+  }
+ ],
+ "notes": [
+  "T4 で順に動かすと、約 18 時間の見込みです（未計測。データが 40 分、学習が 8 時間ずつ、評価が 90 分）。1 回のランタイムで終わらなければ、切れたあと実行し直します。終わった段は飛ばし、学習は保存した checkpoint から続きます。",
+  "225 は 223 と 224 の両方を待ちます。",
+  "単独の notebook 222〜225 と同時には動かしません（同じ checkpoint と同じ書き込む先を使います）。"
+ ]
+}

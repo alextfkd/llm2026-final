@@ -1,0 +1,58 @@
+{
+ "name": "rl01seq",
+ "number": 230,
+ "title": "RL01（227〜229）を 1 つのランタイムで順に動かす",
+ "pips": [
+  "vllm @ https://github.com/vllm-project/vllm/releases/download/v0.26.0/vllm-0.26.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "pyahocorasick>=2",
+  "sudachipy==0.6.11",
+  "sudachidict-core==20260428",
+  "transformers>=5.5.3,<6"
+ ],
+ "pip_constraints": [
+  "torch==2.11.0",
+  "torchvision==0.26.0"
+ ],
+ "pip_uninstall": [
+  "torchcodec"
+ ],
+ "secrets": [
+  "HF_READ_TOKEN"
+ ],
+ "clean_after_step": [
+  "rl01_*"
+ ],
+ "keep_after_step": [],
+ "steps": [
+  {
+   "id": "227",
+   "bundle": "rl01data",
+   "entry": "python scripts/rl01_data.py --out {OUT}",
+   "preflight": "python scripts/rl01_data.py --smoke --out {OUT}/smoke",
+   "after": []
+  },
+  {
+   "id": "228",
+   "bundle": "rl01train",
+   "entry": "python scripts/rl01_train.py --out {OUT}",
+   "preflight": "python scripts/rl01_train.py --smoke --out {OUT}/smoke",
+   "after": [
+    "227"
+   ]
+  },
+  {
+   "id": "229",
+   "bundle": "rl01eval",
+   "entry": "python scripts/rl01_eval.py --out {OUT}",
+   "preflight": "python scripts/rl01_eval.py --smoke --out {OUT}/smoke",
+   "after": [
+    "228"
+   ]
+  }
+ ],
+ "notes": [
+  "T4 で順に動かすと、約 7.5〜12.5 時間の見込みです（未計測。データとサンプルが約 1.5〜6.5 時間、学習が約 5 時間、評価が約 1 時間）。サンプルの幅は、vLLM が 1 問の 8 回でプロンプトの計算を共有できるかによります（100 問ごとにログに比と残りの見込みが出ます）。1 回のランタイムで終わらなければ、切れたあと実行し直します。終わった段は飛ばし、サンプルは保存した分から、学習は保存した checkpoint から続きます。",
+  "227 の記録で信号のある問題がカードの関門（学習の分け方の 10% 以上、かつ 150 問以上）に届かなければ、228 は学習せずに終了コード 3 で止まり、229 も動きません（カードの「信号なし」）。",
+  "単独の notebook 227〜229 と同時には動かしません（同じサンプル、同じ checkpoint、同じ書き込む先を使います）。"
+ ]
+}

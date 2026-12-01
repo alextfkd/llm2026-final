@@ -1,0 +1,44 @@
+{
+  "run_id": "run042",
+  "note": "RUN034 の根拠の文を、RR05 の選び手（配布の Ruri リランカーを追加学習したモデル）が選んだ文にし、すべての問題に渡す（[step5.1] の EVIDENCE_RERANKER_SPEC と EVIDENCE_SCOPE だけ。RR05 の段 2 の sel_all の形）。カード: prompts/2026-11-24_RUN042.md",
+  "set": {
+    "step1.1 config": {
+      "RETRIEVERS": [
+        "bm25",
+        "ruri"
+      ],
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles_hop",
+      "RESERVED_SLOTS": 2,
+      "HOP_TITLES": 5,
+      "UNION_BM25_TOP_K": 0,
+      "ARTICLE_EXPAND_TOP": 10,
+      "RESERVED_FIRST": true,
+      "RESERVED_WRITTEN_ONLY": true,
+      "LLM_SPEC.model": "tkatsuma/llm2026-final-sft-hop",
+      "LLM_SPEC.revision": "0bef800da4ff8187a3cdb59f1641b0f96f049a8f",
+      "EVIDENCE_SENTENCE": true,
+      "EVIDENCE_SCOPE": "all",
+      "EVIDENCE_RERANKER_SPEC": {
+        "model": "tkatsuma/llm2026-final-rr5-sent",
+        "revision": "eedb23c5a844c1c03446b397cd77220d7046b5b0"
+      }
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.model": "tkatsuma/llm2026-final-sft7-hint",
+      "GENERATOR.revision": "fc98f4f4de376536f2544d90d96b9c6a33a218f7",
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0,
+      "HOP_HINT": "none",
+      "READ_EVIDENCE": true
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py",
+    "step7.1 generation-config": "src/cells/step7_1_prompt_hop_hint.py"
+  }
+}

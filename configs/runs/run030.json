@@ -1,0 +1,37 @@
+{
+  "run_id": "run030",
+  "note": "RUN028 の [step7.1] を、書き手 sft_hop が突き止めた 1 ホップ目の名前を手がかりの 1 行として読み手に渡すプロンプトにする（CV37 の hint_bridge）。検索と読み手は RUN028 のまま。カード: prompts/2026-11-13_RUN030.md",
+  "set": {
+    "step1.1 config": {
+      "RETRIEVERS": [
+        "bm25",
+        "ruri"
+      ],
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles_hop",
+      "RESERVED_SLOTS": 2,
+      "HOP_TITLES": 5,
+      "UNION_BM25_TOP_K": 0,
+      "ARTICLE_EXPAND_TOP": 10,
+      "RESERVED_FIRST": true,
+      "RESERVED_WRITTEN_ONLY": true,
+      "LLM_SPEC.model": "tkatsuma/llm2026-final-sft-hop",
+      "LLM_SPEC.revision": "0bef800da4ff8187a3cdb59f1641b0f96f049a8f"
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.model": "tkatsuma/llm2026-final-sft-jem",
+      "GENERATOR.revision": "6940354f869ff35da3b29296e4ef380fffb8e1f9",
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0,
+      "HOP_HINT": "bridge"
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py",
+    "step7.1 generation-config": "src/cells/step7_1_prompt_hop_hint.py"
+  }
+}

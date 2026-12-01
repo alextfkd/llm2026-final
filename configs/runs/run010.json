@@ -1,0 +1,21 @@
+{
+  "run_id": "run010",
+  "note": "RUN006 に、本文に出てくる題名を 5 件たどる 2 段目の検索を足す。カード: prompts/2026-11-05_RUN010.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "HOP_TITLES": 5
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_hop.py"
+  }
+}

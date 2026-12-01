@@ -1,0 +1,13 @@
+{
+  "run_id": "run004",
+  "note": "はい/いいえで答えさせる指示を足す。生成設定は run002 と同じ（temperature 0.0、presence_penalty 0.0）。カード: prompts/2026-11-04_RUN004.md",
+  "set": {
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step7.1 generation-config": "src/cells/step7_1_prompt_yes_no.py"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "run_id": "run013",
+  "note": "RUN010 の題名の照合で、括弧つきの題名を括弧を除いた名前でも探す。カード: prompts/2026-11-05_RUN013.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles",
+      "RESERVED_SLOTS": 0,
+      "HOP_TITLES": 5,
+      "HOP_MATCH_BASE_NAMES": true
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "run_id": "run019",
+  "note": "RUN015 のプロンプトを CV19 の no_abstain_cite に替える（控えさせず、答えの語が書かれた資料を chunk_id に書かせる）。カード: prompts/2026-11-06_RUN019.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles",
+      "RESERVED_SLOTS": 0,
+      "HOP_TITLES": 5,
+      "UNION_BM25_TOP_K": 0,
+      "ARTICLE_EXPAND_TOP": 10
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py",
+    "step7.1 generation-config": "src/cells/step7_1_prompt_no_abstain_cite.py"
+  }
+}

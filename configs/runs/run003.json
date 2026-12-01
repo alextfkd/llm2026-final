@@ -1,0 +1,13 @@
+{
+  "run_id": "run003",
+  "note": "必ず答え、語句だけを書かせるプロンプト。生成設定は run002 と同じ（temperature 0.0、presence_penalty 0.0）。カード: prompts/2026-11-03_RUN003.md",
+  "set": {
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step7.1 generation-config": "src/cells/step7_1_prompt_v2.py"
+  }
+}

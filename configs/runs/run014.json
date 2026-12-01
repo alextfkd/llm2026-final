@@ -1,0 +1,22 @@
+{
+  "run_id": "run014",
+  "note": "RUN010 の生成モデルに渡す資料を 10 件から 15 件に増やす。カード: prompts/2026-11-05_RUN014.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri",
+      "CONTEXT_TOP_K": 15
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "HOP_TITLES": 5
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_hop.py"
+  }
+}

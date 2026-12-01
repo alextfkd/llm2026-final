@@ -1,0 +1,33 @@
+{
+  "run_id": "run024",
+  "note": "RUN023 の 2 段目に、素の Qwen3.5-0.8B が書く語句を足し、語句ごとの順位で 2 枠を先に確保する（CV28 の written_r2）。カード: prompts/2026-11-09_RUN024.md",
+  "set": {
+    "step1.1 config": {
+      "RETRIEVERS": [
+        "bm25",
+        "ruri"
+      ],
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles_bridge",
+      "RESERVED_SLOTS": 2,
+      "HOP_TITLES": 5,
+      "UNION_BM25_TOP_K": 0,
+      "ARTICLE_EXPAND_TOP": 10,
+      "RESERVED_FIRST": true,
+      "RESERVED_WRITTEN_ONLY": true
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.model": "tkatsuma/llm2026-final-sft-jem",
+      "GENERATOR.revision": "6940354f869ff35da3b29296e4ef380fffb8e1f9",
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py"
+  }
+}

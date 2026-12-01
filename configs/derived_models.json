@@ -1,0 +1,98 @@
+{
+  "tkatsuma/llm2026-final-sft-wiki": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "470ea252431ca7df2cd204df618d78ce17f2d418"
+  },
+  "tkatsuma/llm2026-final-sft-jem": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "6940354f869ff35da3b29296e4ef380fffb8e1f9"
+  },
+  "tkatsuma/llm2026-final-sft3-1k": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "ac017f6cb39255f82706129e1fd887ea9bb2cf0b"
+  },
+  "tkatsuma/llm2026-final-sft-hop": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "0bef800da4ff8187a3cdb59f1641b0f96f049a8f"
+  },
+  "tkatsuma/llm2026-final-sft4-1k5": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "bb4418a7e73a99a0963938d695c39f070cf705cf"
+  },
+  "tkatsuma/llm2026-final-sft5-nemo": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "18e5c8d5ab6bfdf29847e6269620810b0f28549d"
+  },
+  "tkatsuma/llm2026-final-sft7-hint": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "fc98f4f4de376536f2544d90d96b9c6a33a218f7"
+  },
+  "tkatsuma/llm2026-final-rl1": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "40318af35aa8c0b722550855d9b5e67e4f9b5395"
+  },
+  "tkatsuma/llm2026-final-rr5-sent": {
+    "base": "cl-nagoya/ruri-v3-reranker-310m",
+    "revision": "eedb23c5a844c1c03446b397cd77220d7046b5b0"
+  },
+  "tkatsuma/llm2026-final-sft10-pair-r1": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "ccb453cc495daedac28272ac0483c90edacf9730"
+  },
+  "tkatsuma/llm2026-final-sft12-fold": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "313587774ef11a057e4e85c553e007c2a3f0b148"
+  },
+  "tkatsuma/llm2026-final-sft11-more": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "02280c89ea3d20daa0e875fbd7458fed5ea1c1f1"
+  },
+  "tkatsuma/llm2026-final-sft13-twice": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "2222ea345baa88bf7d839d42e225383a99254bbd"
+  },
+  "tkatsuma/llm2026-final-sft18-jq": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "7e83cdb051a48126d8a419329f4428c7669706a7"
+  },
+  "tkatsuma/llm2026-final-sft16-last-form": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "74405fc8e245ce67240b6b546bce44a11fce608c"
+  },
+  "tkatsuma/llm2026-final-sft19-plain-full": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "744a0e4ff2c0ab51caa07ad9c5505a913e8eac6a"
+  },
+  "tkatsuma/llm2026-final-sft19-last-full": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "2ffe72aee3559d50d4215e817474df0e0cf0a6ca"
+  },
+  "tkatsuma/llm2026-final-sft20-cid": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "791213e56ca86ee8a94fbac5e6f785ba0efb1c8a"
+  },
+  "tkatsuma/llm2026-final-sft16-last": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "9fa2ff831164a998bfb6845dda3975a924dc4313"
+  },
+  "tkatsuma/llm2026-final-sft21-two": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "70fe583329ebf0c69bf798839c64029ddd8bea63"
+  },
+  "tkatsuma/llm2026-final-sft22-cid": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "04d3578d8c37ac9eb38cf58bd2a07bddd20f40bf"
+  },
+  "tkatsuma/llm2026-final-sft22-soft": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "39f6e22fb0991dc37801638fa9fd6af007b57113"
+  },
+  "tkatsuma/llm2026-final-sft23-mix": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "b251a767a9eaae690f1deac3e1455978f654273e"
+  },
+  "tkatsuma/llm2026-final-sft-hop8": {
+    "base": "Qwen/Qwen3.5-0.8B",
+    "revision": "f91a9d145d3ef4d672e0ffef42ec3237aace7781"
+  }
+}

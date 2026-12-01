@@ -1,0 +1,57 @@
+{
+ "name": "sft06seq",
+ "number": 201,
+ "title": "SFT06 のデータと学習、CV35 の評価（198〜200）を 1 つのランタイムで順に動かす",
+ "pips": [
+  "vllm @ https://github.com/vllm-project/vllm/releases/download/v0.26.0/vllm-0.26.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "pyahocorasick>=2",
+  "sudachipy==0.6.11",
+  "sudachidict-core==20260428",
+  "transformers>=5.5.3,<6"
+ ],
+ "pip_constraints": [
+  "torch==2.11.0",
+  "torchvision==0.26.0"
+ ],
+ "pip_uninstall": [
+  "torchcodec"
+ ],
+ "secrets": [
+  "HF_READ_TOKEN"
+ ],
+ "clean_after_step": [],
+ "keep_after_step": [],
+ "steps": [
+  {
+   "id": "198",
+   "bundle": "sft06data",
+   "entry": "python scripts/sft06_data.py --out {OUT}",
+   "preflight": "python scripts/sft06_data.py --smoke --out {OUT}/smoke",
+   "after": []
+  },
+  {
+   "id": "199",
+   "bundle": "sft06train",
+   "entry": "python scripts/sft06_train.py --out {OUT}",
+   "preflight": "python scripts/sft06_train.py --smoke --out {OUT}/smoke",
+   "after": [
+    "198"
+   ]
+  },
+  {
+   "id": "200",
+   "bundle": "cv35",
+   "entry": "python scripts/cv35_job.py --out {OUT}",
+   "preflight": "python scripts/cv35_job.py --smoke --out {OUT}/smoke",
+   "after": [
+    "199"
+   ]
+  }
+ ],
+ "notes": [
+  "**T4 のハイメモリ**で動かします。199 の学習はメモリが 20 GB 未満のランタイムでは始めずに止まるので、最初からハイメモリにしておきます。",
+  "T4 で順に動かすと、約 6〜6.5 時間の見込みです（未計測。データ 1.5〜2 時間、学習 1.5 時間、評価 2.5〜3 時間）。1 回のランタイムで終わらなければ、切れたあと実行し直すと、終わった段を飛ばして続きから動きます。",
+  "198 で 2 記事をつなぐ問題の行が 150 行に届かなければ、198 は終わりますが（`verdict` が「未検証」）、199 は学習を始めずに止まり、200 は動きません。カードの総合は「未検証」です。",
+  "198〜200 の単独の notebook と同じ bundle と書き込む先を使うので、単独の notebook と同時には動かしません。SFT04、SFT05 の notebook（196、197）とは同時に動かせます。"
+ ]
+}

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuse question-derived files and notebooks with outputs (rules 6.2, 6.6).
+exec python3 scripts/check_no_question_data.py --staged

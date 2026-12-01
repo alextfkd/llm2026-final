@@ -1,0 +1,21 @@
+{
+  "run_id": "run012",
+  "note": "RUN010 のたどる題名を 5 件から 10 件に増やす。カード: prompts/2026-11-05_RUN012.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "HOP_TITLES": 10
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_hop.py"
+  }
+}

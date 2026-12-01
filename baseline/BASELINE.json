@@ -1,0 +1,10 @@
+{
+  "official_sha256": "5364fc46b1c91cc7a196c54f933c3559d132fcb260113c15417b7e00c0debe0c",
+  "official_bytes": 4116889,
+  "clean_sha256": "91abeec65189937335cea5d61dc74c5497b9f3aed77747c0478a88eb362eded0",
+  "clean_bytes": 67857,
+  "frozen_cells_sha256": {
+    "step7.2 generator": "654173ba25b648ee61640a22b9355e377f1ac9c101c8eeba90f5b5fd6b9d7f6b",
+    "step8.1 generation": "ecfb8dd20a154af494d6186830a7a5aec10d1db0676c1183b76205559c479c16"
+  }
+}

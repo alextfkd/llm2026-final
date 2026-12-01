@@ -1,0 +1,15 @@
+{
+  "run_id": "run007",
+  "note": "RUN006 の切り分け。Ruri リランカーだけを入れる。生成設定は run002 と同じ（temperature 0.0、presence_penalty 0.0）。カード: prompts/2026-11-05_RUN007.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {}
+}

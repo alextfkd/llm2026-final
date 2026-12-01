@@ -1,0 +1,11 @@
+{
+  "short": "llm2final",
+  "competition": "llm2-final-2026",
+  "deadline": "2026-11-30",
+  "local_repo": "/Users/USER/Projects/kaggle/llm2final-local",
+  "drive_dir": "LLM2FINAL",
+  "drive_project": "/Users/USER/Library/CloudStorage/GoogleDrive-ACCOUNT/マイドライブ/LLM2FINAL",
+  "drive_project_colab": "/content/drive/MyDrive/LLM2FINAL",
+  "cache": "/Users/USER/.cache/llm2final",
+  "ledger": "/Users/USER/.local/share/llm2final/ledger"
+}

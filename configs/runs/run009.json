@@ -1,0 +1,20 @@
+{
+  "run_id": "run009",
+  "note": "RUN006 の記事の上限を 2 件から 4 件に変える。カード: prompts/2026-11-05_RUN009.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 4
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_cap.py"
+  }
+}

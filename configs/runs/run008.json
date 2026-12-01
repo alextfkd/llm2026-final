@@ -1,0 +1,16 @@
+{
+  "run_id": "run008",
+  "note": "RUN006 の切り分け。記事ごとの上限 2 件だけを入れる。生成設定は run002 と同じ（temperature 0.0、presence_penalty 0.0）。カード: prompts/2026-11-05_RUN008.md",
+  "set": {
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_cap.py"
+  }
+}

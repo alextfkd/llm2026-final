@@ -1,0 +1,27 @@
+{
+  "run_id": "run022b",
+  "note": "RUN021 の読み手を SFT01 の sft_jem（本人が学習して統合し、Hugging Face に上げたモデル）に替える。カード: prompts/2026-11-08_RUN022.md",
+  "set": {
+    "step1.1 config": {
+      "USE_RERANKER": true,
+      "RERANKER_NAME": "ruri"
+    },
+    "step5.1 pipeline": {
+      "MAX_CHUNKS_PER_ARTICLE": 2,
+      "SECOND_STAGE": "titles",
+      "RESERVED_SLOTS": 0,
+      "HOP_TITLES": 5,
+      "UNION_BM25_TOP_K": 0,
+      "ARTICLE_EXPAND_TOP": 10
+    },
+    "step7.1 generation-config": {
+      "GENERATOR.model": "tkatsuma/llm2026-final-sft-jem",
+      "GENERATOR.revision": "6940354f869ff35da3b29296e4ef380fffb8e1f9",
+      "GENERATOR.temperature": 0.0,
+      "GENERATOR.presence_penalty": 0.0
+    }
+  },
+  "replace_cells": {
+    "step5.1 pipeline": "src/cells/step5_1_pipeline_second.py"
+  }
+}
